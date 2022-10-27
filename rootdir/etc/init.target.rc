@@ -214,3 +214,6 @@ service fan_control_turn_off /vendor/bin/fan_service 0
 on boot
     # Only owner can acces this node
     chmod 440 /proc/net/unix
+
+    # Enable suspend to RAM
+    write /sys/power/mem_sleep "deep"
