@@ -1,1 +1,2 @@
 binder_call(system_server, vendor_hal_displayfeature_xiaomi_default)
+get_prop(system_server, camera2_extensions_prop)
