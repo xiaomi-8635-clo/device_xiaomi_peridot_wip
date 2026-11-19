@@ -36,12 +36,6 @@ install_symlink {
     symlink_target: "/vendor/etc/wifi/qca6750/WCNSS_qcom_cfg.ini",
 }
 
-mkdir {
-    name: "vendor_modem_firmware_mountpoint",
-    dir: "modem_firmware",
-    vendor: true,
-}
-
 cc_prebuilt_library_shared {
     name: "android.hidl.token@1.0-utils-v34",
     vendor: true,
