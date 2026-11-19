@@ -36,6 +36,13 @@ install_symlink {
     symlink_target: "/vendor/etc/wifi/qca6750/WCNSS_qcom_cfg.ini",
 }
 
+install_symlink {
+    name: "android.hardware.authsecret-service.nxp-qti_symlink",
+    vendor: true,
+    installed_location: "bin/hw/android.hardware.authsecret-service.nxp-qti",
+    symlink_target: "android.hardware.authsecret-service.nxp",
+}
+
 cc_prebuilt_library_shared {
     name: "android.hidl.token@1.0-utils-v34",
     vendor: true,
