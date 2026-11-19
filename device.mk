@@ -25,6 +25,7 @@ $(call soong_config_set,rfs,mpss_firmware_symlink_target,modem_firmware)
 
 # Platform
 TARGET_BOARD_PLATFORM := pineapple
+TARGET_PROVIDES_POWERHAL := true
 TARGET_USES_KERNEL_PLATFORM := false
 
 # Reduce system server verbosity
