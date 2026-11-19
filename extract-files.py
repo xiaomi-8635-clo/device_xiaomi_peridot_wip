@@ -26,13 +26,13 @@ from extract_utils.utils import (
 )
 
 namespace_imports = [
-    'hardware/qcom-caf/sm8650',
-    'hardware/qcom-caf/wlan',
+    'device/xiaomi/peridot',
     'hardware/xiaomi',
-    'vendor/qcom/opensource/commonsys/display',
-    'vendor/qcom/opensource/commonsys-intf/display',
-    'vendor/qcom/opensource/dataservices',
-    'vendor/qcom/opensource/display',
+    'vendor/qcom/common/system/av',
+    'vendor/qcom/common/system/display',
+    'vendor/qcom/common/system/perf',
+    'vendor/qcom/common/vendor/adreno/u',
+    'vendor/qcom/common/vendor/perf',
 ]
 
 def blob_fixup_graphic_buffer_size(
