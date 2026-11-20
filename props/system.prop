@@ -8,6 +8,7 @@ ro.vendor.qti.va_aosp.support=1
 media.stagefright.thumbnail.prefer_hw_codecs=true
 ro.media.recorder-max-base-layer-fps=60
 ro.media.xml_variant.profiles=_cliffs_v0
+ro.mediaserver.64b.enable=true
 
 # RIL Powersaving
 persist.radio.add_power_save=1 
