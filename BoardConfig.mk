@@ -118,8 +118,8 @@ TARGET_KERNEL_CONFIG := \
 
 BOARD_KERNEL_CMDLINE := \
     sysctl.kernel.firmware_config.force_sysfs_fallback=1 \
-    swinfo.fingerprint=peridot:$(AOSPA_VERSION) \
-    mtdoops.fingerprint=peridot:$(AOSPA_VERSION) \
+    swinfo.fingerprint=peridot:$(NEOTERIC_VERSION) \
+    mtdoops.fingerprint=peridot:$(NEOTERIC_VERSION) \
     androidboot.init_fatal_reboot_target=recovery
 
 BOARD_BOOTCONFIG := \
