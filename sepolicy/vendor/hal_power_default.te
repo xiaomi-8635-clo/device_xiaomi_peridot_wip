@@ -79,3 +79,6 @@ allow hal_power_default vendor_sysfs_msm_perf:file rw_file_perms;
 allow hal_power_default vendor_sysfs_sd:file rw_file_perms;
 allow hal_power_default vendor_sysfs_sd:dir search;
 
+# Allow sysfs read_ahead and RT uclamp default
+allow hal_power_default vendor_sysfs_scsi_target:file rw_file_perms;
+allow hal_power_default proc_sched:file w_file_perms;
