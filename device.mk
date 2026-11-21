@@ -570,6 +570,13 @@ PRODUCT_PACKAGES += \
     vndservice \
     vndservicemanager
 
+# Thermal
+PRODUCT_SOONG_NAMESPACES += \
+    vendor/qcom/opensource/thermal-hal
+
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.qti
+
 # Vibrator
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.vibrator.service
