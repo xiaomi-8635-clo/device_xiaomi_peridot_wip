@@ -60,3 +60,5 @@ hal_client_domain(vendor_hal_citsensorservice_xiaomi_default, hal_graphics_compo
 
 # Allow cit sensor service to find HypSys SSI service
 #allow vendor_hal_citsensorservice_xiaomi_default default_android_service:service_manager find;
+
+dontaudit vendor_hal_citsensorservice_xiaomi_default vendor_hypsys_service:service_manager find;
