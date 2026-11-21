@@ -108,3 +108,6 @@
 
 # Power Hal
 /(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.lineage-libperfmgr u:object_r:hal_power_default_exec:s0
+
+# BSG
+/dev/0:0:0:0    u:object_r:vendor_bsg_device:s0
