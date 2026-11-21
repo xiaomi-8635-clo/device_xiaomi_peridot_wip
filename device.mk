@@ -584,7 +584,7 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.servicetrackeraidl-service.xml \
-    vendor.qti.hardware.servicetrackeraidl-V1-ndk
+    vendor.qti.hardware.servicetrackeraidl-V1-ndk.vendor
 
 # Vibrator
 PRODUCT_PACKAGES += \
@@ -635,3 +635,6 @@ $(call inherit-product-if-exists, device/xiaomi/peridot-miuicamera/device.mk)
 
 # NotGameTurbo
 $(call inherit-product, packages/apps/NotGameTurbo/notgameturbo.mk)
+
+# Sign
+-include vendor/lineage-priv/keys/keys.mk
