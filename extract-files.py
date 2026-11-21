@@ -27,6 +27,7 @@ from extract_utils.utils import (
 
 namespace_imports = [
     'device/xiaomi/peridot',
+    'hardware/qcom-caf/sm8650',
     'hardware/xiaomi',
     'vendor/qcom/common/system/av',
     'vendor/qcom/common/system/display',
