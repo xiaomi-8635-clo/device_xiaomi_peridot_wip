@@ -32,7 +32,8 @@ TARGET_COMMON_QTI_COMPONENTS := \
     alarm \
     av \
     bt \
-    telephony
+    telephony \
+    wfd
 
 # Reduce system server verbosity
 PRODUCT_SYSTEM_SERVER_DEBUG_INFO := false
@@ -119,6 +120,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti \
     android.hardware.boot-service.qti.recovery
+
+# WFD
+PRODUCT_PACKAGES += \
+    android.media.audio.common.types-V4-cpp
 
 # Camera
 PRODUCT_PACKAGES += \
