@@ -7,5 +7,5 @@
           package="com.android.se.overlay.peridot">
     <overlay android:targetPackage="com.android.se"
              android:isStatic="true"
-             android:priority="100" />
+             android:priority="700" />
 </manifest>
