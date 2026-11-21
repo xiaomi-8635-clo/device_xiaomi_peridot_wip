@@ -491,6 +491,9 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/pixel/power-libperfmgr \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/qcom-caf/common/libqti-perfd-client \
+    hardware/qcom-caf/sm8650 \
+    hardware/qcom-caf/sm8650/display/gralloc \
+    hardware/qcom-caf/sm8650/display/oem_services \
     vendor/qcom/opensource/usb/etc \
     hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib
 
