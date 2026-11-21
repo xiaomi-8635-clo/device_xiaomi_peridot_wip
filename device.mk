@@ -32,6 +32,7 @@ TARGET_COMMON_QTI_COMPONENTS := \
     alarm \
     av \
     bt \
+    overlay \
     telephony \
     wfd
 
