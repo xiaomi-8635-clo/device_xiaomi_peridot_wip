@@ -5,3 +5,5 @@ hal_client_domain(system_server, hal_dms)
 # Allow system_server to read camera2 extensions prop
 get_prop(system_server, camera2_extensions_prop)
 allow system_server sysfs_devices_block:file r_file_perms;
+
+get_prop(system_server, vendor_wfd_sys_prop)
