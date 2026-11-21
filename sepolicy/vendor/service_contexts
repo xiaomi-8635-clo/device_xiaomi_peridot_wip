@@ -17,3 +17,6 @@ vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel/default                    u:object
 
 # Mlipay
 vendor.xiaomi.hardware.mlipay.IMlipayService/default        u:object_r:hal_mlipay_service:s0
+
+# Virtual camera
+vendor.xiaomi.hardware.camera.synthetic.IVirtualCameraRegistrar/default    u:object_r:vendor_camera_synthetic_service:s0
