@@ -1,0 +1,2 @@
+allow vendor_wcnss_service mnt_vendor_file:file getattr;
+allow vendor_wcnss_service vendor_persist_bluetooth_file:dir search;
