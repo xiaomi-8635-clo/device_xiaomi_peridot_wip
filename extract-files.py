@@ -31,6 +31,8 @@ namespace_imports = [
     'hardware/xiaomi',
     'vendor/qcom/common/system/av',
     'vendor/qcom/common/system/display',
+    'vendor/qcom/common/vendor/display',
+    'vendor/qcom/common/vendor/display/6.1',
     'vendor/qcom/common/system/perf',
     'vendor/qcom/common/vendor/adreno-u',
     'vendor/qcom/common/vendor/perf',
@@ -328,15 +330,10 @@ blob_fixups: blob_fixups_user_type = {
             'libprotobuf-cpp-full-21.7.so'
     ),
     (
-        'odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl',
         'odm/lib64/camera/plugins/com.xiaomi.plugin.anchor.so',
         'odm/lib64/com.qti.feature2.anchorsync.so',
-        'odm/lib64/hw/displayfeature.default.so',
-        'vendor/bin/hw/vendor.qti.hardware.display.composer-service',
         'vendor/lib64/libaudiocloudctrl.so',
-        'vendor/lib64/libdpps.so',
         'vendor/lib64/liblearningmodule.so',
-        'vendor/lib64/libsnapdragoncolor-manager.so',
     ): blob_fixup()
         .replace_needed(
             'libtinyxml2.so',
@@ -348,8 +345,6 @@ blob_fixups: blob_fixups_user_type = {
         'odm/etc/camera/night_motiontuning.xml'
     ): blob_fixup()
         .regex_replace('xml=version', 'xml version'),
-    'vendor/etc/init/vendor.qti.hardware.display.composer-service_peridot.rc': blob_fixup()
-        .regex_replace('writepid /dev/cpuset/system-background/tasks', 'task_profiles HalDisplay'),
     'odm/lib64/anc.hal.so': blob_fixup()
         .add_needed('libion.so'),
     (

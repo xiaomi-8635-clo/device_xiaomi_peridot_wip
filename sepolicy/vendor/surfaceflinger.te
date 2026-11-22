@@ -1,2 +1,1 @@
-get_prop(surfaceflinger, vendor_displayfeature_prop)
 binder_call(surfaceflinger, vendor_hal_qspmhal_default)

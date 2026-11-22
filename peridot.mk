@@ -32,3 +32,7 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     SystemName=$(PRODUCT_SYSTEM_NAME)
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
+
+# Display
+PRODUCT_ODM_PROPERTIES += \
+    ro.surface_flinger.clear_slots_with_set_layer_buffer=false

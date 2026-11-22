@@ -33,6 +33,7 @@ TARGET_COMMON_QTI_COMPONENTS := \
     audio \
     av \
     bt \
+    display \
     overlay \
     telephony \
     wfd
@@ -147,17 +148,9 @@ PRODUCT_COPY_FILES += \
 
 # Display
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.mapper@4.0-impl-qti-display \
-    vendor.qti.hardware.display.allocator-service \
-    vendor.qti.hardware.display.demura-service
-
-PRODUCT_PACKAGES += \
-    vendor.qti.hardware.display.composer3-V1-ndk.vendor \
-    vendor.qti.hardware.display.config-V11-ndk.vendor
-
-PRODUCT_PACKAGES += \
-    init.qti.display_boot.rc \
-    init.qti.display_boot.sh
+    vendor.qti.hardware.display.composer3-V3-ndk.vendor \
+    vendor.qti.hardware.display.config-V11-ndk.vendor \
+    vendor.qti.hardware.display.demura-V1-ndk.vendor
 
 $(foreach display_id, 4630947195234848131 4630947033261136259 4630946545580055171, \
     $(eval PRODUCT_COPY_FILES += \
@@ -334,7 +327,6 @@ SPAMMY_LOG_TAGS_S := \
     libsensor-ssccalapi \
     sensors \
     sensors-hal \
-    vendor.qti.hardware.display.composer-service \
     comu \
     libsensor-boledalgo \
     libsensor-qshcalapi \
@@ -492,8 +484,6 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/qcom-caf/common/libqti-perfd-client \
     hardware/qcom-caf/sm8650 \
-    hardware/qcom-caf/sm8650/display/gralloc \
-    hardware/qcom-caf/sm8650/display/oem_services \
     vendor/qcom/opensource/usb/etc \
     hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib
 
