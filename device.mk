@@ -30,6 +30,7 @@ TARGET_USES_KERNEL_PLATFORM := false
 
 TARGET_COMMON_QTI_COMPONENTS := \
     alarm \
+    audio \
     av \
     bt \
     overlay \
