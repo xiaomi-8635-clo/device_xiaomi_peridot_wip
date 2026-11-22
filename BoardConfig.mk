@@ -309,3 +309,7 @@ include vendor/xiaomi/peridot/BoardConfigVendor.mk
 
 # NotGameTurbo
 include packages/apps/NotGameTurbo/BoardConfig.mk
+
+# Prebuilt sound_trigger HAL; keep st-hal-ar LSM HIDL deps disabled
+AUDIO_FEATURE_ENABLED_LSM_HIDL := false
+$(call soong_config_set,qtiaudio,feature_lsm_hidl,false)
