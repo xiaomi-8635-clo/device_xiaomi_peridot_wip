@@ -317,3 +317,4 @@ $(call soong_config_set,qtiaudio,feature_lsm_hidl,false)
 
 # Display
 $(call soong_config_set_bool,qtidisplay,legacy_cwb_config,true)
+$(call soong_config_set_bool,qtidisplay,panel_dimension_extra_precision,true)
