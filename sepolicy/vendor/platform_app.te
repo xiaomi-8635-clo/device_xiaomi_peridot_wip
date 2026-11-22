@@ -27,4 +27,3 @@ allow platform_app vendor_hal_camerapostproc_xiaomi_hwservice:hwservice_manager 
 binder_call(platform_app, vendor_hal_camerapostproc_xiaomi)
 
 get_prop(platform_app, vendor_camera_p3enable_prop)
-get_prop(platform_app, vendor_displayfeature_prop)
