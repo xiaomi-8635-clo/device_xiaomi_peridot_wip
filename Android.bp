@@ -141,3 +141,11 @@ install_symlink {
     symlink_target: "/vendor/lib64/libvndfwk_detect_jni.qti_vendor.so",
     required: ["libvndfwk_detect_jni.qti_vendor"],
 }
+
+prebuilt_etc {
+    name: "gps.conf_peridot",
+    filename: "gps.conf",
+    src: "configs/gps/gps.conf",
+    vendor: true,
+    overrides: ["gps.conf"],
+}
