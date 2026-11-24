@@ -22,39 +22,6 @@ on early-init
     # DRM
     chown system graphics /sys/class/drm/card0/device/power/control
 
-    # CPU DMA latency
-    chown root system /dev/cpu_dma_latency
-    chmod 0664 /dev/cpu_dma_latency
-
-    # Top-app uclamp
-    chown root system /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive
-    chown root system /dev/cpuctl/top-app/cpu.uclamp.min
-    chown root system /dev/cpuctl/top-app/cpu.uclamp.max
-    chmod 0664 /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive
-    chmod 0664 /dev/cpuctl/top-app/cpu.uclamp.min
-    chmod 0664 /dev/cpuctl/top-app/cpu.uclamp.max
-
-    # Core control
-    chown root system /sys/devices/system/cpu/cpu0/core_ctl/enable
-    chown root system /sys/devices/system/cpu/cpu3/core_ctl/enable
-    chown root system /sys/devices/system/cpu/cpu7/core_ctl/enable
-
-    chown root system /sys/devices/system/cpu/cpu0/core_ctl/min_cpus
-    chown root system /sys/devices/system/cpu/cpu3/core_ctl/min_cpus
-    chown root system /sys/devices/system/cpu/cpu7/core_ctl/min_cpus
-
-    chmod 0664 /sys/devices/system/cpu/cpu0/core_ctl/enable
-    chmod 0664 /sys/devices/system/cpu/cpu3/core_ctl/enable
-    chmod 0664 /sys/devices/system/cpu/cpu7/core_ctl/enable
-
-    chmod 0664 /sys/devices/system/cpu/cpu0/core_ctl/min_cpus
-    chmod 0664 /sys/devices/system/cpu/cpu3/core_ctl/min_cpus
-    chmod 0664 /sys/devices/system/cpu/cpu7/core_ctl/min_cpus
-
-    # Foreground uclamp
-    chown root system /dev/cpuctl/foreground/cpu.uclamp.min
-    chmod 0664 /dev/cpuctl/foreground/cpu.uclamp.min
-
 on boot
     restorecon /sys/devices/soc0/subset_parts
 
@@ -146,19 +113,6 @@ on boot
     chmod 0700 /sys/bus/platform/devices/soc:fingerprint_fpc/power_ctrl
     chmod 0700 /sys/bus/platform/devices/soc:fingerprint_fpc/screen
     chmod 0666 /dev/input/event2
-
-    # CPU-Sets
-    chown root system /dev/cpuset/cgroup.procs
-    chown root system /dev/cpuset/foreground/cgroup.procs
-    chown root system /dev/cpuset/background/cgroup.procs
-    chown root system /dev/cpuset/system-background/cgroup.procs
-    chown root system /dev/cpuset/top-app/cgroup.procs
-
-    chmod 0664 /dev/cpuset/cgroup.procs
-    chmod 0664 /dev/cpuset/foreground/cgroup.procs
-    chmod 0664 /dev/cpuset/background/cgroup.procs
-    chmod 0664 /dev/cpuset/system-background/cgroup.procs
-    chmod 0664 /dev/cpuset/top-app/cgroup.procs
 
 on charger
     chown system system /sys/class/backlight/panel0-backlight/brightness
@@ -315,37 +269,6 @@ on property:vendor.post_boot.parsed=1
     write /proc/sys/vm/dirty_background_ratio 10
     write /proc/sys/vm/swappiness 60
 
-on property:sys.boot_completed=1
-    chown root system /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
-    chown root system /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
-    chown root system /sys/devices/system/cpu/cpufreq/policy3/scaling_max_freq
-    chown root system /sys/devices/system/cpu/cpufreq/policy3/scaling_min_freq
-    chown root system /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq
-    chown root system /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
-
-    chmod 0664 /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
-    chmod 0664 /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
-    chmod 0664 /sys/devices/system/cpu/cpufreq/policy3/scaling_max_freq
-    chmod 0664 /sys/devices/system/cpu/cpufreq/policy3/scaling_min_freq
-    chmod 0664 /sys/devices/system/cpu/cpufreq/policy7/scaling_max_freq
-    chmod 0664 /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
-
-    chown root system /sys/class/kgsl/kgsl-3d0/devfreq/max_freq
-    chown root system /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
-    chown root system /sys/class/kgsl/kgsl-3d0/idle_timer
-
-    chmod 0664 /sys/class/kgsl/kgsl-3d0/devfreq/max_freq
-    chmod 0664 /sys/class/kgsl/kgsl-3d0/devfreq/min_freq
-    chmod 0664 /sys/class/kgsl/kgsl-3d0/idle_timer
-
-    chown root system /proc/sys/kernel/sched_util_clamp_min_rt_default
-    chmod 0664 /proc/sys/kernel/sched_util_clamp_min_rt_default
-
-    chown root system /sys/block/sda/queue/scheduler
-    chmod 0664 /sys/block/sda/queue/scheduler
-    chown root system /sys/block/sda/queue/read_ahead_kb
-    chmod 0664 /sys/block/sda/queue/read_ahead_kb
-
     write /dev/kmsg "start qrtr-lookup after Boot completed "
     start qrtr-lookup
 
@@ -400,9 +323,6 @@ on property:sys.boot_completed=1
     chmod 0664 /sys/class/qcom-battery/bypass_charging_enable
     chown system system /sys/class/qcom-battery/bypass_charging_mode
     chmod 0664 /sys/class/qcom-battery/bypass_charging_mode
-
-    # Enable PowerHAL hint processing
-    setprop vendor.powerhal.init 1
 
 service qrtr-lookup /vendor/bin/qrtr-lookup
     class core

@@ -25,7 +25,6 @@ $(call soong_config_set,rfs,mpss_firmware_symlink_target,modem_firmware)
 
 # Platform
 TARGET_BOARD_PLATFORM := pineapple
-TARGET_PROVIDES_POWERHAL := true
 TARGET_USES_KERNEL_PLATFORM := false
 
 TARGET_COMMON_QTI_COMPONENTS := \
@@ -376,8 +375,7 @@ SPAMMY_LOG_TAGS_E := \
     ConstraintSet \
     qcrilNrd \
     AdrenoVK-0 \
-    GPQeSE-HAL \
-    powerhal-libperfmgr
+    GPQeSE-HAL
 
 ifneq ($(TARGET_BUILD_VARIANT),eng)
 PRODUCT_VENDOR_PROPERTIES += \
@@ -448,13 +446,11 @@ PRODUCT_PACKAGES += \
     vendor_firmware_mnt_mountpoint \
     vendor_modem_firmware_mountpoint
 
-# Power
-PRODUCT_PACKAGES += \
-    android.hardware.power-service.lineage-libperfmgr \
-    libqti-perfd-client
+# Scroll Boost
+$(call soong_config_set_bool,qtipower,interaction_boost,true)
 
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
+# Double Tap Hook
+$(call soong_config_set,qtipower,tap_to_wake_node,/sys/class/touch/touch_dev/gesture_double_tap_enabled)
 
 # QSPA
 PRODUCT_PACKAGES += \
@@ -473,13 +469,7 @@ PRODUCT_COPY_FILES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
-    hardware/google/interfaces \
     hardware/xiaomi \
-    hardware/google/pixel \
-    hardware/google/pixel/pixelstats \
-    hardware/google/pixel/power-libperfmgr \
-    hardware/lineage/interfaces/power-libperfmgr \
-    hardware/qcom-caf/common/libqti-perfd-client \
     hardware/qcom-caf/sm8650 \
     vendor/qcom/opensource/usb/etc \
     hardware/qcom/wlan/qcwcn/wpa_supplicant_8_lib
