@@ -133,12 +133,41 @@ on init
     mkdir /dev/cpuctl/small-window
     mkdir /dev/cpuset/hal-display
     chown root system /dev/cpuset/hal-display
+    chown root system /dev/cpuset/hal-display/cpus
+    chmod 0664 /dev/cpuset/hal-display/cpus
     write /dev/cpuset/hal-display/cpus 0-2
     write /dev/cpuset/hal-display/mems 0
     chown root system /dev/cpuset/hal-display/tasks
     chown root system /dev/cpuset/hal-display/cgroup.procs
     chmod 0664 /dev/cpuset/hal-display/tasks
     chmod 0664 /dev/cpuset/hal-display/cgroup.procs
+
+on property:sys.boot_completed=1
+    # Nodes written by the PowerExt
+    chown root system /proc/sys/walt/sched_upmigrate
+    chown root system /proc/sys/walt/sched_downmigrate
+    chown root system /proc/sys/walt/sched_group_downmigrate
+    chown root system /proc/sys/walt/sched_util_busy_hyst_cpu_ns
+    chown root system /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
+    chown root system /sys/devices/system/cpu/qcom_lpm/parameters/prediction_disabled
+    chown root system /sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hist_memory
+    chown root system /sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hyst_length
+    chown root system /sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hyst_trigger_count
+    chown root system /sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc/hist_memory
+    chown root system /sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc/hyst_length
+    chown root system /sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc/hyst_trigger_count
+    chmod 0664 /proc/sys/walt/sched_upmigrate
+    chmod 0664 /proc/sys/walt/sched_downmigrate
+    chmod 0664 /proc/sys/walt/sched_group_downmigrate
+    chmod 0664 /proc/sys/walt/sched_util_busy_hyst_cpu_ns
+    chmod 0664 /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
+    chmod 0664 /sys/devices/system/cpu/qcom_lpm/parameters/prediction_disabled
+    chmod 0664 /sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hist_memory
+    chmod 0664 /sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hyst_length
+    chmod 0664 /sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hyst_trigger_count
+    chmod 0664 /sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc/hist_memory
+    chmod 0664 /sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc/hyst_length
+    chmod 0664 /sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc/hyst_trigger_count
 
 on fs
     mkdir /dev/logfs 0771 system system
