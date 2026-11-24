@@ -458,6 +458,9 @@ PRODUCT_PACKAGES += \
 # Scroll Boost
 $(call soong_config_set_bool,qtipower,interaction_boost,true)
 
+# Double Tap Hook
+$(call soong_config_set,qtipower,tap_to_wake_node,/sys/class/touch/touch_dev/gesture_double_tap_enabled)
+
 # QSPA
 PRODUCT_PACKAGES += \
     vendor.qti.qspa-service \
