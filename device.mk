@@ -637,3 +637,10 @@ $(call inherit-product, packages/apps/NotGameTurbo/notgameturbo.mk)
 
 # Sign
 -include vendor/lineage-priv/keys/keys.mk
+
+# GNSS configs
+PRODUCT_PACKAGES += \
+    gps.conf_peridot
+
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/peridot/proprietary/odm/etc/izat_device.conf:$(TARGET_COPY_OUT_VENDOR)/etc/izat.conf
