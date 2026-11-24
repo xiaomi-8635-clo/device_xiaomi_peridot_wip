@@ -1,0 +1,15 @@
+// Mode extension for android.hardware.power-service-qti
+cc_library_static {
+    name: "libqtipower_ext_peridot",
+    vendor: true,
+    srcs: ["ModeExt.cpp"],
+    defaults: ["android.hardware.power-ndk_shared"],
+    header_libs: ["qti_powerhal_headers"],
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libcutils",
+        "libbinder_ndk",
+    ],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}
