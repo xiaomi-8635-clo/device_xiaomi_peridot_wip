@@ -31,6 +31,7 @@ namespace_imports = [
     'hardware/xiaomi',
     'vendor/qcom/common/system/av',
     'vendor/qcom/common/system/display',
+    'vendor/qcom/common/system/gps',
     'vendor/qcom/common/vendor/display',
     'vendor/qcom/common/vendor/display/6.1',
     'vendor/qcom/common/system/perf',
