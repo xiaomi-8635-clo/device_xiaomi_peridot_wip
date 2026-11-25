@@ -104,3 +104,6 @@
 
 # BSG
 /dev/0:0:0:0    u:object_r:vendor_bsg_device:s0
+
+# SnapdragonServices
+/vendor/bin/snapdragon_services    u:object_r:vendor_snapdragon_services_exec:s0
