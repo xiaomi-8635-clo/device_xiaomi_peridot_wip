@@ -95,8 +95,8 @@ on boot
     chown system system /sys/class/thermal/thermal_message/board_sensor_temp_comp
     chown system system /sys/class/thermal/thermal_message/cpu_nolimit_temp
 
-    # Set thermal mode to mgame
-    write /sys/devices/virtual/thermal/thermal_message/sconfig 19
+    # Set thermal mode to default
+    write /sys/devices/virtual/thermal/thermal_message/sconfig 0
     
     # Xiaomi touch
     chown system system /dev/xiaomi-touch
@@ -293,7 +293,7 @@ on property:vendor.post_boot.parsed=1
     # uclamp.max
     write /dev/cpuctl/background/cpu.uclamp.max 30
     write /dev/cpuctl/system-background/cpu.uclamp.max 40
-    write /dev/cpuctl/dex2oat/cpu.uclamp.max 70
+    write /dev/cpuctl/dex2oat/cpu.uclamp.max 50
 
     # cpu.shares
     write /dev/cpuctl/top-app/cpu.shares 4096
@@ -307,7 +307,7 @@ on property:vendor.post_boot.parsed=1
 
     # CPUSets
     setprop dalvik.vm.dex2oat-cpu-set 0,1,2,3,4,5,6
-    setprop dalvik.vm.dex2oat-threads 6
+    setprop dalvik.vm.dex2oat-threads 4
 
     # Memory Tuning
     write /proc/sys/vm/dirty_writeback_centisecs 1000
@@ -393,8 +393,6 @@ on property:sys.boot_completed=1
     # Disable zram readahead
     write /proc/sys/vm/page-cluster 0
 
-    # Restrict unbound kernel workqueues to Little cores (0-2)
-    write /sys/devices/virtual/workqueue/cpumask 7
 
     # Enable Bypass Node To be Toggleable
     chown system system /sys/class/qcom-battery/bypass_charging_enable
