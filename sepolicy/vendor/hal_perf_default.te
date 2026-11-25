@@ -1,0 +1,17 @@
+# PerfHAL 3.0 WALT scheduler & SnapdragonServices access
+allow vendor_hal_perf_default proc_walt:dir search;
+allow vendor_hal_perf_default proc_walt:file rw_file_perms;
+allow vendor_hal_perf_default vendor_snapdragon_services_service:service_manager find;
+
+
+# SAGT sched_penalty sysfs nodes 
+allow vendor_hal_perf_default sysfs_sched_penalty:dir search;
+allow vendor_hal_perf_default sysfs_sched_penalty:file rw_file_perms;
+
+# SAGT reading /proc/<pid>/cmdline for system_server
+allow vendor_hal_perf_default system_server:dir search;
+allow vendor_hal_perf_default system_server:file r_file_perms;
+
+# PerfHAL audio /proc access & net_admin
+r_dir_file(vendor_hal_perf_default, hal_audio_default)
+dontaudit vendor_hal_perf_default self:capability net_admin;
