@@ -33,7 +33,8 @@ as anyway perflock calls of these resources would fail. -->
         <Config MajorValue="0x2" MinorValue="0x1" Node="/sys/kernel/msm_performance/parameters/cpu_max_freq" /> <!-- cpu_max_freq -->
         <Config MajorValue="0x2" MinorValue="0x2" Node="/sys/devices/system/cpu/cpufreq/policy0/walt/adaptive_low_freq" />
         <Config MajorValue="0x2" MinorValue="0x3" Node="/sys/devices/system/cpu/cpufreq/policy0/walt/adaptive_high_freq" />
-        <Config MajorValue="0x2" MinorValue="0x4" Supported="yes" Target="cliffs" />
+        <Config MajorValue="0x2" MinorValue="0x4" Supported="yes" Target="cliffs" /> <!-- policyN/scaling_min_freq -->
+        <Config MajorValue="0x10" MinorValue="0x3" Supported="yes" Target="cliffs" /> <!-- policyN/scaling_max_freq (no msm_performance) -->
         <Config MajorValue="0x3" MinorValue="0x0" Node="/proc/sys/walt/sched_boost" />
         <Config MajorValue="0x3" MinorValue="0x2" Supported="no" /> <!-- sched_migration_cost_ns -->
         <Config MajorValue="0x3" MinorValue="0x3" Supported="no" /> <!-- sched_small_task -->
