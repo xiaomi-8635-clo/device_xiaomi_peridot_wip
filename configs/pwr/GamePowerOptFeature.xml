@@ -68,6 +68,8 @@
     </Configs>
     <Profiles>
         <Profile target = "cliffs">
+        <!-- peridot: use msm_performance cpu_min_freq (0x40800x00) for min-freq votes
+             and cpufreq scaling_max_freq (0x4400Cx00) for max-freq caps (order little, big, prime). -->
         <!-- Profiles which can be configured -->
         <!-- MPCTLV3_MAX_FREQ_CLUSTER_LITTLE_CORE_0 -->
         <!-- MPCTLV3_MAX_FREQ_CLUSTER_BIG_CORE_0 -->
@@ -77,7 +79,7 @@
         <!-- MPCTLV3_MIN_FREQ_CLUSTER_PRIME_CORE_0 -->
         <FREQ_MAX_Enable>1, 1, 1</FREQ_MAX_Enable>
         <FREQ_MIN_Enable>1, 1, 0</FREQ_MIN_Enable>
-        <SCALING_MAX_FREQ>0x40804100, 0x40804000, 0x40804200</SCALING_MAX_FREQ>
+        <SCALING_MAX_FREQ>0x4400C100, 0x4400C000, 0x4400C200</SCALING_MAX_FREQ>
         <SCALING_MIN_FREQ>0x40800100, 0x40800000, 0x40800200</SCALING_MIN_FREQ>
         <!-- MPCTLV3_GPU_MIN_FREQ  -->
         <!-- MPCTLV3_GPU_MAX_FREQ -->
@@ -110,8 +112,8 @@
     </Profiles>
     <IgnoredApps target = "cliffs">
         <!-- Apps which be excluded for optimization -->
-        <App1>com.miHoYo.Yuanshen, com.miHoYo.GenshinImpact</App1>
-        <App2></App2>
+        <App1>com.miHoYo.Yuanshen, com.miHoYo.GenshinImpact, com.kurogame.wutheringwaves.global, com.HoYoverse.Nap</App1>
+        <App2>com.carxtech.sr, com.feralinteractive.tombraider_android, com.feralinteractive.gridlegends_android</App2>
     </IgnoredApps>
     <IgnoredApps>
         <!-- Apps which be excluded for optimization -->
