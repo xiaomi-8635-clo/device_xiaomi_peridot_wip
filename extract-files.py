@@ -37,6 +37,7 @@ namespace_imports = [
     'vendor/qcom/common/system/perf',
     'vendor/qcom/common/vendor/adreno-u',
     'vendor/qcom/common/vendor/perf',
+    'vendor/qcom/common/vendor/qspm-6.1',
 ]
 
 def blob_fixup_graphic_buffer_size(
