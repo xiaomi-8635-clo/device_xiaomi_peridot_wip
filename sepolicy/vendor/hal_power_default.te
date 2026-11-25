@@ -5,17 +5,16 @@ allow hal_power_default proc_walt:file rw_file_perms;
 # (SchedRtBoost)
 allow hal_power_default proc_sched:file w_file_perms;
 
-# qcom_lpm parameters, bwmon hysteresis nodes and the double tap to wake node
+# bwmon and double tap to wake node
 allow hal_power_default sysfs:dir search;
 allow hal_power_default sysfs:file rw_file_perms;
 allow hal_power_default sysfs_devices_system_cpu:dir search;
 allow hal_power_default sysfs_devices_system_cpu:file rw_file_perms;
 
-# UFS scheduler and read ahead
-allow hal_power_default vendor_sysfs_sd:dir search;
-allow hal_power_default vendor_sysfs_sd:file rw_file_perms;
-allow hal_power_default vendor_sysfs_scsi_target:file rw_file_perms;
-
 # hal-display cpuset (CpusetHalDisplay)
 allow hal_power_default cgroup:dir search;
 allow hal_power_default cgroup:file rw_file_perms;
+
+# QTI DisplayConfig AIDL service (FPS / display mode queries)
+hal_client_domain(hal_power_default, hal_graphics_composer)
+binder_call(hal_power_default, hal_graphics_composer_default)

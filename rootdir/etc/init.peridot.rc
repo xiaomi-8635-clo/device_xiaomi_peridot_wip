@@ -62,8 +62,8 @@ on boot
     chown system system /sys/class/thermal/thermal_message/board_sensor_temp_comp
     chown system system /sys/class/thermal/thermal_message/cpu_nolimit_temp
 
-    # Set thermal mode to mgame
-    write /sys/devices/virtual/thermal/thermal_message/sconfig 19
+    # Set thermal mode to default
+    write /sys/devices/virtual/thermal/thermal_message/sconfig 0
     
     # Xiaomi touch
     chown system system /dev/xiaomi-touch
@@ -148,26 +148,22 @@ on property:sys.boot_completed=1
     chown root system /proc/sys/walt/sched_downmigrate
     chown root system /proc/sys/walt/sched_group_downmigrate
     chown root system /proc/sys/walt/sched_util_busy_hyst_cpu_ns
-    chown root system /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
-    chown root system /sys/devices/system/cpu/qcom_lpm/parameters/prediction_disabled
-    chown root system /sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hist_memory
     chown root system /sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hyst_length
-    chown root system /sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hyst_trigger_count
-    chown root system /sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc/hist_memory
     chown root system /sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc/hyst_length
-    chown root system /sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc/hyst_trigger_count
     chmod 0664 /proc/sys/walt/sched_upmigrate
     chmod 0664 /proc/sys/walt/sched_downmigrate
     chmod 0664 /proc/sys/walt/sched_group_downmigrate
     chmod 0664 /proc/sys/walt/sched_util_busy_hyst_cpu_ns
-    chmod 0664 /sys/devices/system/cpu/qcom_lpm/parameters/sleep_disabled
-    chmod 0664 /sys/devices/system/cpu/qcom_lpm/parameters/prediction_disabled
-    chmod 0664 /sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hist_memory
     chmod 0664 /sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hyst_length
-    chmod 0664 /sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hyst_trigger_count
-    chmod 0664 /sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc/hist_memory
     chmod 0664 /sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc/hyst_length
-    chmod 0664 /sys/devices/system/cpu/bus_dcvs/LLCC/240b7400.qcom,bwmon-llcc/hyst_trigger_count
+
+    # Sched_Penalty
+    chown system system /proc/sys/walt/sched_auto_penalty
+    chmod 0664 /proc/sys/walt/sched_auto_penalty
+    chown system system /sys/kernel/sched_penalty/parameters/target_pid
+    chown system system /sys/kernel/sched_penalty/parameters/fps
+    chmod 0664 /sys/kernel/sched_penalty/parameters/target_pid
+    chmod 0664 /sys/kernel/sched_penalty/parameters/fps
 
 on fs
     mkdir /dev/logfs 0771 system system
@@ -276,7 +272,7 @@ on property:vendor.post_boot.parsed=1
     # uclamp.max
     write /dev/cpuctl/background/cpu.uclamp.max 30
     write /dev/cpuctl/system-background/cpu.uclamp.max 40
-    write /dev/cpuctl/dex2oat/cpu.uclamp.max 70
+    write /dev/cpuctl/dex2oat/cpu.uclamp.max 50
 
     # cpu.shares
     write /dev/cpuctl/top-app/cpu.shares 4096
@@ -290,7 +286,7 @@ on property:vendor.post_boot.parsed=1
 
     # CPUSets
     setprop dalvik.vm.dex2oat-cpu-set 0,1,2,3,4,5,6
-    setprop dalvik.vm.dex2oat-threads 6
+    setprop dalvik.vm.dex2oat-threads 4
 
     # Memory Tuning
     write /proc/sys/vm/dirty_writeback_centisecs 1000
@@ -344,8 +340,6 @@ on property:vendor.post_boot.parsed=1
     # Disable zram readahead
     write /proc/sys/vm/page-cluster 0
 
-    # Restrict unbound kernel workqueues to Little cores (0-2)
-    write /sys/devices/virtual/workqueue/cpumask 7
 
     # Enable Bypass Node To be Toggleable
     chown system system /sys/class/qcom-battery/bypass_charging_enable

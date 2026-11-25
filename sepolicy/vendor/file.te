@@ -14,3 +14,4 @@ type proc_walt, fs_type, proc_type;
 type sysfs_msm_subsys, fs_type, sysfs_type;
 type diag_device, data_file_type, file_type;
 type sysfs_subset_parts, fs_type, sysfs_type;
+type sysfs_sched_penalty, fs_type, sysfs_type;

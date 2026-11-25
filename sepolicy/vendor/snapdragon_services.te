@@ -1,0 +1,14 @@
+type vendor_snapdragon_services, domain, halserverdomain;
+type vendor_snapdragon_services_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_snapdragon_services)
+binder_use(vendor_snapdragon_services)
+binder_service(vendor_snapdragon_services)
+add_service(vendor_snapdragon_services, vendor_snapdragon_services_service)
+
+binder_call(vendor_hal_perf_default, vendor_snapdragon_services)
+binder_call(vendor_snapdragon_services, vendor_hal_perf_default)
+binder_call(system_server, vendor_snapdragon_services)
+binder_call(vendor_snapdragon_services, system_server)
+
+allow system_server vendor_snapdragon_services_service:service_manager find;

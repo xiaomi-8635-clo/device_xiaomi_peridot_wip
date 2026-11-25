@@ -26,6 +26,7 @@ $(call soong_config_set,rfs,mpss_firmware_symlink_target,modem_firmware)
 # Platform
 TARGET_BOARD_PLATFORM := pineapple
 TARGET_USES_KERNEL_PLATFORM := false
+TARGET_PERF_COMPONENT_VARIANT := perf
 
 TARGET_COMMON_QTI_COMPONENTS := \
     alarm \
@@ -35,6 +36,7 @@ TARGET_COMMON_QTI_COMPONENTS := \
     gps \
     display \
     overlay \
+    perf \
     telephony \
     wfd
 
@@ -340,6 +342,7 @@ SPAMMY_LOG_TAGS_S := \
     QC-time-services \
     QC2Interface \
     QC2PerfCtrlUtil \
+    PERFHAL-CLIENT \
     AHAL \
     CCodec \
     CCodecConfig \
@@ -446,6 +449,12 @@ PRODUCT_PACKAGES += \
     vendor_firmware_mnt_mountpoint \
     vendor_modem_firmware_mountpoint
 
+# Power
+PRODUCT_PACKAGES += \
+    android.hardware.power-service-qti
+
+PRODUCT_COPY_FILES += \
+
 # Scroll Boost
 $(call soong_config_set_bool,qtipower,interaction_boost,true)
 
@@ -455,6 +464,14 @@ $(call soong_config_set,qtipower,tap_to_wake_node,/sys/class/touch/touch_dev/ges
 # PowerExt libs
 $(call soong_config_set,qtipower,mode_ext_lib,//device/xiaomi/peridot:libqtipower_ext_peridot)
 $(call soong_config_set,qtipower,boost_ext_lib,//device/xiaomi/peridot:libqtipower_ext_peridot)
+
+# Perf / Power / Learning Module configs
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/perf,$(TARGET_COPY_OUT_VENDOR)/etc/perf) \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/pwr,$(TARGET_COPY_OUT_VENDOR)/etc/pwr) \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/lm,$(TARGET_COPY_OUT_VENDOR)/etc/lm) \
+    $(LOCAL_PATH)/configs/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml \
+    $(LOCAL_PATH)/configs/odm/thermalbreakboostconfig.xml:$(TARGET_COPY_OUT_ODM)/etc/thermalbreakboostconfig.xml
 
 # QSPA
 PRODUCT_PACKAGES += \
@@ -556,19 +573,6 @@ PRODUCT_SOONG_NAMESPACES += \
 
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
-
-# ServiceTracker AIDL
-PRODUCT_SOONG_NAMESPACES += \
-    vendor/qcom/common/vendor/perf
-
-PRODUCT_COPY_FILES += \
-    vendor/qcom/common/vendor/perf/proprietary/vendor/bin/hw/vendor.qti.hardware.servicetrackeraidl-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/vendor.qti.hardware.servicetrackeraidl-service \
-    vendor/qcom/common/vendor/perf/proprietary/vendor/etc/init/vendor.qti.hardware.servicetrackeraidl-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.qti.hardware.servicetrackeraidl-service.rc \
-    vendor/qcom/common/vendor/perf/proprietary/vendor/lib64/hw/vendor.qti.hardware.servicetrackeraidl-impl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/vendor.qti.hardware.servicetrackeraidl-impl.so
-
-PRODUCT_PACKAGES += \
-    vendor.qti.hardware.servicetrackeraidl-service.xml \
-    vendor.qti.hardware.servicetrackeraidl-V1-ndk.vendor
 
 # Vibrator
 PRODUCT_PACKAGES += \

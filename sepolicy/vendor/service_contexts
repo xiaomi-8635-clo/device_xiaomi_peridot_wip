@@ -17,3 +17,6 @@ vendor.xiaomi.hardware.mlipay.IMlipayService/default        u:object_r:hal_mlipa
 
 # Virtual camera
 vendor.xiaomi.hardware.camera.synthetic.IVirtualCameraRegistrar/default    u:object_r:vendor_camera_synthetic_service:s0
+
+# SnapdragonServices
+vendor.qti.snapdragonServices.ISnapdragonServices/default u:object_r:vendor_snapdragon_services_service:s0

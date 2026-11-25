@@ -1,3 +1,5 @@
 type vendor_hypsys_service, service_manager_type;
 
 type vendor_camera_synthetic_service, hal_service_type, service_manager_type;
+
+type vendor_snapdragon_services_service, hal_service_type, protected_service, service_manager_type;
