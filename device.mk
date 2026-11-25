@@ -468,6 +468,13 @@ $(call soong_config_set,qtipower,tap_to_wake_node,/sys/class/touch/touch_dev/ges
 $(call soong_config_set,qtipower,mode_ext_lib,//device/xiaomi/peridot:libqtipower_ext_peridot)
 $(call soong_config_set,qtipower,boost_ext_lib,//device/xiaomi/peridot:libqtipower_ext_peridot)
 
+# Perf / Power / Learning Module configs
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/perf,$(TARGET_COPY_OUT_VENDOR)/etc/perf) \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/pwr,$(TARGET_COPY_OUT_VENDOR)/etc/pwr) \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/lm,$(TARGET_COPY_OUT_VENDOR)/etc/lm) \
+    $(LOCAL_PATH)/configs/odm/thermalbreakboostconfig.xml:$(TARGET_COPY_OUT_ODM)/etc/thermalbreakboostconfig.xml
+
 # QSPA
 PRODUCT_PACKAGES += \
     vendor.qti.qspa-service \
