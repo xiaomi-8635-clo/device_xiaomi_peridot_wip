@@ -28,7 +28,7 @@
             </RENDER_RATE>
             <!-- SLB -->
             <LOAD_RATE_CPU>
-                0x40C68000,0,0x40C68100,0,0x40C68200,0,0x40C68300,0,0x40414000,0
+                0x40C68000,0,0x40C68100,0,0x40C68200,0,0x40414000,0
             </LOAD_RATE_CPU>
             <!-- GPU_LOAD_MOD_PERCENT -->
             <LOAD_RATE_GPU>
@@ -170,17 +170,23 @@
         </Trigger>
     </Triggers>
     <PipelinedPackages>
-         <!--Package Name="DefaultGamePackage" NumThreads="2" /> Default Game Setting -->
-         <!--Package Name="com.tencent.ig" NumThreads="2" /> PubG -->
-         <!--Package Name="com.kiloo.subwaysurf" NumThreads="2" /> SubWaySurfer -->
-         <!-- Package Name="com.epicgames.fortnite" NumThreads="3" />  Fortnite -->
-         <!--Package Name="com.tencent.tmgp.pubgmhd" NumThreads="2" />  GP -->
-         <!--Package Name="com.tencent.tmgp.sgame" NumThreads="3" /> HOK default -->
-         <!--Package Name="com.tencent.tmgp.sgame" FPS="60" NumThreads="2" />  HOK60 -->
-         <!--Package Name="com.miHoYo.Yuanshen" NumThreads="3" /> Genshin China -->
-         <!--Package Name="com.miHoYo.GenshinImpact" NumThreads="3" /> Genshin USA -->
-         <!--Package Name="com.miHoYo.hkrpg" NumThreads="3" />  StarRail -->
-        <!--Package Name="com.netease.pm02" NumThreads="3" />  Tianyu -->
+        <Package Name="com.pubg.imobile" NumThreads="3" />
+        <Package Name="com.tencent.ig" NumThreads="3" />
+        <Package Name="com.activision.callofduty.shooter" NumThreads="2" />
+        <Package Name="com.dts.freefiremax" NumThreads="2" />
+        <Package Name="com.netease.newspike" NumThreads="2" />
+        <Package Name="com.mobile.legends" NumThreads="2" />
+        <Package Name="com.levelinfinite.sgameGlobal" NumThreads="2" />
+        <Package Name="com.gameloft.android.ANMP.GloftA9HM" NumThreads="2" />
+        <Package Name="com.carxtech.sr" NumThreads="3" />
+        <Package Name="com.feralinteractive.tombraider_android" NumThreads="3" />
+        <Package Name="com.feralinteractive.gridlegends_android" NumThreads="3" />
+        <Package Name="com.miHoYo.GenshinImpact" NumThreads="3" />
+        <Package Name="com.HoYoverse.hkrpgoversea" NumThreads="3" />
+        <Package Name="com.HoYoverse.Nap" NumThreads="3" />
+        <Package Name="com.kurogame.wutheringwaves.global" NumThreads="3" />
+        <Package Name="com.proxima.dfm" NumThreads="3" />
+        <Package Name="com.garena.game.df" NumThreads="3" />
     </PipelinedPackages>
     <IgnoredApps>
         <App>com.google.android.gms</App>
