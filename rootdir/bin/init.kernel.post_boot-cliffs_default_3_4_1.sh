@@ -101,7 +101,7 @@ if [ -d /proc/sys/walt ]; then
 	echo 10 > /proc/sys/walt/sched_ed_boost
 
 	#Set early upmigrate tunables
-	freq_to_migrate=1228800
+	freq_to_migrate=1344000
 	silver_fmax=`cat /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq`
 	silver_early_upmigrate=`expr 1024 \* $silver_fmax / $freq_to_migrate`
 	silver_early_downmigrate=`expr \( 1024 \* $silver_fmax \) / \( \( \( 10 \* $freq_to_migrate \) - $silver_fmax \) \/ 10 \)`
@@ -166,9 +166,9 @@ else
 	echo 1 > /proc/sys/kernel/sched_pelt_multiplier
 fi
 
-	echo 595200 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
-	echo 633600 > /sys/devices/system/cpu/cpufreq/policy3/scaling_min_freq
-	echo 633600 > /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
+	echo 364800 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+	echo 480000 > /sys/devices/system/cpu/cpufreq/policy3/scaling_min_freq
+	echo 480000 > /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
 
 # Reset the RT boost, which is 1024 (max) by default.
 echo 0 > /proc/sys/kernel/sched_util_clamp_min_rt_default
