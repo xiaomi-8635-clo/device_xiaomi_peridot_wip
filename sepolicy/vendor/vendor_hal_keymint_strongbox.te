@@ -1,1 +1,2 @@
 wakelock_use(vendor_hal_keymint_strongbox)
+allow vendor_hal_keymint_strongbox self:capability2 wake_alarm;
