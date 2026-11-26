@@ -154,7 +154,6 @@ if [ -d /proc/sys/walt ]; then
 
 	echo 1113600 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
 	echo 1190400 > /sys/devices/system/cpu/cpufreq/policy3/walt/hispeed_freq
-	echo 1286400 > /sys/devices/system/cpu/cpufreq/policy3/walt/adaptive_high_freq
 	echo 1459200 > /sys/devices/system/cpu/cpufreq/policy7/walt/hispeed_freq
 
 	echo 85 > /sys/devices/system/cpu/cpufreq/policy3/walt/hispeed_load
