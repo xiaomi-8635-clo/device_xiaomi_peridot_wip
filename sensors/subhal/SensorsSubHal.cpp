@@ -175,7 +175,7 @@ int32_t SensorsSubHal::currentBrightness() const {
     std::string value;
     if (android::base::ReadFileToString(kBrightnessClonePath, &value)) {
         int32_t clone = 0;
-        if (android::base::ParseInt(android::base::Trim(value), &clone) && clone >= 0 && clone <= 2167) {
+        if (android::base::ParseInt(android::base::Trim(value), &clone) && clone > 0 && clone <= 2167) {
             return clone;
         }
     }
@@ -466,10 +466,8 @@ void SensorsSubHal::postEvents(const std::vector<Event>& events, ScopedWakelock 
                 const float als = e.u.vec4.x;
                 const float ir = e.u.vec4.y;
                 const int32_t brightness = currentBrightness();
-                const float lux = light_cal_.toLux(als, ir, brightness);
-                if (lux < 0.f) {
-                    continue;
-                }
+                const float raw_lux = light_cal_.toLux(als, ir, brightness);
+                const float lux = std::max(0.f, raw_lux);
                 if (lux_samples_.size() < kMaxLuxSamples) {
                     lux_samples_.push_back(lux);
                 }
@@ -504,7 +502,7 @@ void SensorsSubHal::postEvents(const std::vector<Event>& events, ScopedWakelock 
                             content_hold_limit_ = now + kDarkContentHold;
                         } else if (content_dark && now < content_hold_limit_) {
                             reported = held_lux_ > 0.f ? held_lux_ : reported;
-                        } else if (reported > 0.f || als <= 0.f) {
+                        } else if (held_lux_ < 0.f || reported > 0.f || als <= 0.f) {
                             held_lux_ = reported;
                         }
                     }
