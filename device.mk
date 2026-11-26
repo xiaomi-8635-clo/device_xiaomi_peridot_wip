@@ -36,6 +36,7 @@ TARGET_COMMON_QTI_COMPONENTS := \
     gps \
     overlay \
     telephony \
+    usb \
     wfd
 
 # Reduce system server verbosity
@@ -547,14 +548,7 @@ PRODUCT_PACKAGES += \
     update_verifier
 
 # USB
-PRODUCT_PACKAGES += \
-    android.hardware.usb-service.qti \
-    android.hardware.usb.gadget-service.qti
-
-PRODUCT_PACKAGES += \
-    init.qcom.usb.rc \
-    init.qcom.usb.sh \
-    usb_compositions.conf
+PRODUCT_HAS_GADGET_HAL := true
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
